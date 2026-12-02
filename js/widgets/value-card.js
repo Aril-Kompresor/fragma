@@ -6,10 +6,10 @@ const VALUE_CARD_VARIANTS = {
         borderAccent: 'rgba(231,76,111,0.3)'
     },
     entity: {
-        icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4ecdc4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>',
-        accentColor: '#4ecdc4',
-        bgGradient: 'linear-gradient(145deg, rgba(78,205,196,0.08), transparent)',
-        borderAccent: 'rgba(78,205,196,0.3)'
+        icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#76B900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>',
+        accentColor: '#76B900',
+        bgGradient: 'linear-gradient(145deg, rgba(118,185,0,0.08), transparent)',
+        borderAccent: 'rgba(118,185,0,0.35)'
     }
 };
 

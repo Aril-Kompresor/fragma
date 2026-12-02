@@ -86,7 +86,7 @@ function renderGauge(container, dataPoints, config, widgetId, onRemove) {
     const max = parseFloat(config.max) || 100;
     const clampedValue = Math.min(Math.max(latestValue, min), max);
 
-    const strokeColor = config.color || '#4ecdc4';
+    const strokeColor = config.color || '#76B900';
 
     valueEl.textContent = latestValue;
     unitEl.textContent = config.unit || '';
@@ -97,7 +97,7 @@ function renderGauge(container, dataPoints, config, widgetId, onRemove) {
             labels: ['Value', 'Remaining'],
             datasets: [{
                 data: [clampedValue - min, max - clampedValue],
-                backgroundColor: [strokeColor, 'rgba(30, 30, 46, 0.5)'],
+                backgroundColor: [strokeColor, 'rgba(56, 56, 56, 0.65)'],
                 borderWidth: 0,
                 cutout: '80%'
             }]

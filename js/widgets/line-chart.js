@@ -71,8 +71,8 @@ function renderLineChart(container, dataPoints, config, widgetId, onRemove) {
         }
     }
 
-    const strokeColor = config.color || '#4ecdc4';
-    const fillColor = strokeColor.startsWith('#') ? strokeColor + '20' : 'rgba(78, 205, 196, 0.15)';
+    const strokeColor = config.color || '#76B900';
+    const fillColor = strokeColor.startsWith('#') ? strokeColor + '20' : 'rgba(118, 185, 0, 0.15)';
 
     const isLineOnly = config.variant === 'line';
 
@@ -103,10 +103,10 @@ function renderLineChart(container, dataPoints, config, widgetId, onRemove) {
                     display: false
                 },
                 tooltip: {
-                    backgroundColor: '#12121a',
-                    titleColor: '#e0e0e8',
-                    bodyColor: '#4ecdc4',
-                    borderColor: '#1e1e2e',
+                    backgroundColor: '#141414',
+                    titleColor: '#F2F2F2',
+                    bodyColor: '#76B900',
+                    borderColor: '#383838',
                     borderWidth: 1,
                     padding: 10,
                     displayColors: false
@@ -115,12 +115,12 @@ function renderLineChart(container, dataPoints, config, widgetId, onRemove) {
             scales: {
                 x: {
                     grid: {
-                        color: 'rgba(30, 30, 46, 0.5)',
+                        color: 'rgba(56, 56, 56, 0.5)',
                         drawBorder: false
                     },
                     ticks: {
-                        color: '#8888a0',
-                        font: { family: "'Inter', sans-serif", size: 10 },
+                        color: '#989898',
+                        font: { family: "'Roboto Mono', monospace", size: 10 },
                         maxRotation: 0,
                         autoSkip: true,
                         maxTicksLimit: 6
@@ -128,12 +128,12 @@ function renderLineChart(container, dataPoints, config, widgetId, onRemove) {
                 },
                 y: {
                     grid: {
-                        color: 'rgba(30, 30, 46, 0.8)',
+                        color: 'rgba(56, 56, 56, 0.8)',
                         drawBorder: false
                     },
                     ticks: {
-                        color: '#8888a0',
-                        font: { family: "'Inter', sans-serif", size: 10 },
+                        color: '#989898',
+                        font: { family: "'Roboto Mono', monospace", size: 10 },
                     }
                 }
             }

@@ -1,66 +1,680 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fragma | Platform Monitoring IoT</title>
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#1A1A1A">
+    <style>html,body{background-color:#1A1A1A;color:#F2F2F2;margin:0;}</style>
+    <title>Fragma | Platform Manajemen, Visualisasi &amp; Otomasi IoT</title>
+    <meta name="description" content="Platform IoT untuk manajemen perangkat, pengumpulan data REST API, visualisasi dashboard real-time, dan otomasi rule engine dalam satu ruang kerja.">
     <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css?v=20261125b">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css?v=20261201j">
 </head>
-<body data-auth-public-nav="true">
-    <nav class="navbar">
-        <a href="/" class="navbar__brand">
-            <img src="/img/logo.svg" alt="Fragma Logo" class="brand-logo">
-            <span>Fragma</span>
-        </a>
-        <div class="navbar__links">
-            <a href="/login" class="navbar__link nav-auth-item">Masuk</a>
-            <a href="/register" class="btn btn--primary btn--sm nav-auth-item">Daftar</a>
-        </div>
-    </nav>
 
-    <main class="container">
-        <section class="hero">
-            <h1 class="hero__title">Hubungkan perangkat IoT.<br>Pantau data dalam <span>hitungan detik</span>.</h1>
-            <p class="hero__subtitle">
-                Kelompokkan perangkat per project, kirim data sensor lewat REST API dengan API key terisolasi, lalu tampilkan grafik, gauge, dan aturan otomasi secara langsung.
-            </p>
-            <div class="hero__actions">
-                <a id="heroStartBtn" href="/login" class="btn btn--primary btn--lg">Mulai Sekarang</a>
-                <a href="#cara-kerja" class="btn btn--ghost btn--lg">Lihat Cara Kerja</a>
+<body class="landing-page" data-auth-public-nav="true">
+    <header class="navbar navbar--landing">
+        <div class="navbar__inner">
+            <a href="/" class="navbar__brand">
+                <img src="/img/logo.svg" alt="Fragma Logo" class="brand-logo">
+                <span>FRAGMA</span>
+            </a>
+
+            <nav class="navbar__menu" aria-label="Navigasi utama">
+                <a href="#fitur" class="navbar__link">Fitur</a>
+                <a href="#integrasi" class="navbar__link">Integrasi API</a>
+                <a href="#use-cases" class="navbar__link">Use Cases</a>
+            </nav>
+
+            <div class="navbar__links">
+                <a href="/login" class="navbar__link nav-auth-item">Masuk</a>
+                <a href="/register" class="btn btn--primary btn--sm nav-auth-item">Daftar</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="landing-main">
+        <section class="dl-hero">
+            <div class="dl-hero__grid-bg" aria-hidden="true"></div>
+            <div class="dl-container dl-hero__inner">
+                <div class="dl-hero__copy" data-reveal>
+                    <div class="dl-kicker">
+                        <span class="dl-kicker__pulse" aria-hidden="true"></span>
+                        <span>Platform Manajemen &amp; Monitoring IoT</span>
+                    </div>
+                    <h1 class="dl-hero__title">Manajemen perangkat, pengumpulan data, dan visualisasi <span>untuk proyek IoT Anda</span>.</h1>
+                    <p class="dl-hero__subtitle">
+                        Kelola perangkat dalam ruang kerja per project, kirim telemetri melalui REST API berautentikasi X-API-Key, pantau dashboard real-time, dan jalankan aturan otomasi dari satu platform terpusat.
+                    </p>
+                    <div class="dl-hero__actions">
+                        <a id="heroStartBtn" href="/login" class="btn btn--primary btn--lg">Mulai Sekarang</a>
+                        <a href="#fitur" class="btn btn--ghost btn--lg">Jelajahi Fitur</a>
+                    </div>
+                    <div class="dl-spec-strip" aria-label="Kemampuan utama platform">
+                        <div class="dl-spec-item">
+                            <span class="dl-spec-item__key">MANAJEMEN PERANGKAT</span>
+                            <span class="dl-spec-item__val">Project &amp; API Key Terisolasi</span>
+                        </div>
+                        <div class="dl-spec-item">
+                            <span class="dl-spec-item__key">PENGUMPULAN DATA</span>
+                            <span class="dl-spec-item__val">REST API JSON (/api/data.php)</span>
+                        </div>
+                        <div class="dl-spec-item">
+                            <span class="dl-spec-item__key">PEMROSESAN &amp; VISUAL</span>
+                            <span class="dl-spec-item__val">Widget Live &amp; Rule Engine</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dl-hero__visual" data-reveal>
+                    <div class="dl-viewport">
+                        <div class="dl-viewport__bar">
+                            <span class="dl-viewport__title">Topologi Perangkat &amp; Aliran Telemetri</span>
+                            <span class="dl-viewport__badge">
+                                <span class="dl-kicker__pulse" aria-hidden="true"></span>
+                                Terhubung
+                            </span>
+                        </div>
+                        <div class="dl-viewport__stage">
+                            <canvas id="neuralTelemetryCanvas" aria-label="Visualisasi jaringan node telemetri 3D"></canvas>
+                            <div class="dl-viewport__hud" aria-hidden="true">
+                                <div class="dl-hud-chip">
+                                    <span class="dl-hud-chip__lbl">Data Masuk</span>
+                                    <span class="dl-hud-chip__val" id="hudPacketRate">24.8 &deg;C</span>
+                                </div>
+                                <div class="dl-hud-chip dl-hud-chip--blue">
+                                    <span class="dl-hud-chip__lbl">Rule Engine</span>
+                                    <span class="dl-hud-chip__val" id="hudRuleState">Aktif &bull; 1.4ms</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dl-viewport__foot">
+                            <span>Perangkat Aktif: 12</span>
+                            <span>Penyimpanan: MySQL</span>
+                            <span>Interval Polling: 10 dtk</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section id="cara-kerja" class="landing-steps">
-            <div class="landing-steps__header">
-                <h2 class="landing-steps__title">Alur Kerja Fragma</h2>
+        <section id="fitur" class="dl-section">
+            <div class="dl-container">
+                <div class="dl-section-head" data-reveal>
+                    <span class="dl-section-head__tag">Kapabilitas Platform</span>
+                    <h2 class="dl-section-head__title">Semua yang Anda butuhkan untuk memantau dan mengotomasi sistem IoT.</h2>
+                </div>
+
+                <div class="dl-zigzag">
+                    <div class="dl-zigzag__row" id="integrasi" data-reveal>
+                        <div class="dl-zigzag__text">
+                            <span class="dl-step-tag">01 &mdash; Pengumpulan Data &amp; API</span>
+                            <h3 class="dl-zigzag__title">Kumpulkan telemetri perangkat melalui REST API dengan API Key unik.</h3>
+                            <p class="dl-zigzag__desc">
+                                Daftarkan perangkat ke dalam ruang kerja project untuk memperoleh kunci akses <code class="dl-code">frag_...</code> secara otomatis. Kirim payload JSON langsung lewat HTTP POST dari mikrokontroler maupun aplikasi backend Anda.
+                            </p>
+                            <ul class="dl-bullet-list">
+                                <li>Autentikasi header <code class="dl-code">X-API-Key</code> yang terisolasi untuk tiap perangkat</li>
+                                <li>Struktur field JSON fleksibel mengikuti sensor yang terpasang</li>
+                                <li>Contoh kode siap pakai untuk cURL, ESP32, dan Python di detail perangkat</li>
+                            </ul>
+                        </div>
+
+                        <div class="dl-zigzag__media">
+                            <div class="dl-terminal">
+                                <div class="dl-terminal__head">
+                                    <div class="code-tabs" role="tablist" aria-label="Pilih bahasa contoh API">
+                                        <button type="button" class="code-tab code-tab--active" role="tab" aria-selected="true" data-code-tab="curl">cURL</button>
+                                        <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="esp32">ESP32</button>
+                                        <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="python">Python</button>
+                                    </div>
+                                    <button type="button" class="btn btn--ghost btn--sm code-showcase__copy" id="copySnippetBtn">Salin</button>
+                                </div>
+                                <pre class="dl-terminal__pre"><code id="landingCodeDisplay">curl -X POST https://fragma.my.id/api/data.php?entity_id=1 \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: frag_a1b2c3d4e5f6..." \
+  -d '{
+    "temperature": 24.8,
+    "humidity": 61.4
+  }'</code></pre>
+                                <div class="dl-terminal__resp">
+                                    <span class="dl-resp-ok">201 Created</span>
+                                    <code>{ "success": true, "data": { "recorded_at": "2026-12-01 19:20:00" } }</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dl-zigzag__row dl-zigzag__row--reverse" data-reveal>
+                        <div class="dl-zigzag__text">
+                            <span class="dl-step-tag">02 &mdash; Dashboard &amp; Visualisasi</span>
+                            <h3 class="dl-zigzag__title">Susun dashboard monitoring real-time dengan widget modular.</h3>
+                            <p class="dl-zigzag__desc">
+                                Tampilkan pembacaan sensor terbaru maupun grafik riwayat waktu menggunakan Line Chart, Value Card, dan Gauge Meter. Atur tata letak widget dengan drag-and-drop dan pantau pembaruan data otomatis.
+                            </p>
+                            <ul class="dl-bullet-list">
+                                <li>Hubungkan widget langsung ke field telemetri dari perangkat mana pun</li>
+                                <li>Tersedia filter rentang waktu grafik dan inspeksi tabel data mentah</li>
+                                <li>Mode Simulasi bawaan untuk menguji visualisasi sebelum hardware terpasang</li>
+                            </ul>
+                        </div>
+
+                        <div class="dl-zigzag__media">
+                            <div class="dl-telemetry-panel">
+                                <div class="dl-telemetry-panel__top">
+                                    <span>Project: Chiller Gedung A</span>
+                                    <span class="dl-mono-accent">Auto-refresh: 10 dtk</span>
+                                </div>
+                                <div class="dl-telemetry-cards">
+                                    <div class="dl-tcard">
+                                        <span class="dl-tcard__label">Suhu Pendingin</span>
+                                        <span class="dl-tcard__val">24.8 <small>&deg;C</small></span>
+                                        <span class="dl-tcard__status dl-tcard__status--green">Normal</span>
+                                    </div>
+                                    <div class="dl-tcard">
+                                        <span class="dl-tcard__label">Laju Aliran</span>
+                                        <span class="dl-tcard__val">18.2 <small>L/m</small></span>
+                                        <span class="dl-tcard__status dl-tcard__status--blue">Stabil</span>
+                                    </div>
+                                </div>
+                                <div class="dl-telemetry-chart">
+                                    <div class="dl-telemetry-chart__meta">
+                                        <span>Grafik Telemetri (1 Jam Terakhir)</span>
+                                        <span>Puncak 26.1&deg;C</span>
+                                    </div>
+                                    <svg class="dl-chart-svg" viewBox="0 0 420 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik telemetri suhu dan laju aliran">
+                                        <defs>
+                                            <linearGradient id="nvGreenGrad" x1="0" y1="0" x2="0" y2="110" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#76B900" stop-opacity="0.32"/>
+                                                <stop offset="100%" stop-color="#76B900" stop-opacity="0"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <line x1="0" y1="28" x2="420" y2="28" stroke="#333333" stroke-dasharray="3 4"/>
+                                        <line x1="0" y1="68" x2="420" y2="68" stroke="#333333" stroke-dasharray="3 4"/>
+                                        <path d="M0 78L42 70L84 74L126 56L168 62L210 42L252 48L294 31L336 36L378 24L420 29V110H0V78Z" fill="url(#nvGreenGrad)"/>
+                                        <path d="M0 78L42 70L84 74L126 56L168 62L210 42L252 48L294 31L336 36L378 24L420 29" stroke="#76B900" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M0 88L42 84L84 82L126 76L168 79L210 69L252 72L294 64L336 66L378 58L420 60" stroke="#00BFFF" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+                                        <circle cx="420" cy="29" r="4" fill="#6EFA5F"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dl-zigzag__row" data-reveal>
+                        <div class="dl-zigzag__text">
+                            <span class="dl-step-tag">03 &mdash; Rule Engine &amp; Otomasi</span>
+                            <h3 class="dl-zigzag__title">Proses data masuk dan picu peringatan secara otomatis.</h3>
+                            <p class="dl-zigzag__desc">
+                                Buat aturan logika <code class="dl-code">IF / SET / ALERT</code> secara visual untuk memantau kondisi perangkat secara real-time. Kirim notifikasi peringatan dan arsipkan snapshot data ke Storage tanpa mengubah firmware perangkat.
+                            </p>
+                            <ul class="dl-bullet-list">
+                                <li>Evaluasi kondisi langsung saat payload telemetri diterima server</li>
+                                <li>Riwayat eksekusi lengkap untuk menguji dan meninjau setiap aturan</li>
+                                <li>Terintegrasi langsung dengan halaman Notifikasi dan Storage per project</li>
+                            </ul>
+                        </div>
+
+                        <div class="dl-zigzag__media">
+                            <div class="dl-rule-graph">
+                                <div class="dl-rule-graph__header">
+                                    <span>Alur Otomasi: Pemantauan Suhu</span>
+                                    <span class="dl-mono-accent">Status: Aktif</span>
+                                </div>
+                                <div class="dl-node-flow">
+                                    <div class="dl-node dl-node--entry">
+                                        <span class="dl-node__port">Pemicu // Data Masuk</span>
+                                        <div class="dl-node__name">Payload Telemetri</div>
+                                        <div class="dl-node__code">{"temperature": 33.4}</div>
+                                    </div>
+                                    <div class="dl-edge" aria-hidden="true"><span></span></div>
+                                    <div class="dl-node dl-node--eval">
+                                        <span class="dl-node__port">Kondisi // IF</span>
+                                        <div class="dl-node__name">Periksa Ambang Batas</div>
+                                        <div class="dl-node__code">temperature &gt; 30.0</div>
+                                    </div>
+                                    <div class="dl-edge dl-edge--split" aria-hidden="true"><span></span></div>
+                                    <div class="dl-node-outputs">
+                                        <div class="dl-node dl-node--alert">
+                                            <span class="dl-node__port">Notifikasi</span>
+                                            <div class="dl-node__name">Kirim Peringatan</div>
+                                        </div>
+                                        <div class="dl-node dl-node--store">
+                                            <span class="dl-node__port">Storage</span>
+                                            <div class="dl-node__name">Simpan Snapshot</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="grid grid--3">
-                <div class="step-card">
-                    <div class="step-card__title">1. Masuk dan Pilih Project</div>
-                    <div class="step-card__text">Masuk ke akun Anda, buat atau pilih ruang kerja project agar perangkat, grafik, dan otomasi tertata terpisah per proyek.</div>
+        </section>
+
+        <section id="use-cases" class="dl-section dl-section--alt">
+            <div class="dl-container">
+                <div class="dl-section-head" data-reveal>
+                    <span class="dl-section-head__tag">Use Cases</span>
+                    <h2 class="dl-section-head__title">Solusi fleksibel untuk berbagai kebutuhan monitoring IoT.</h2>
                 </div>
 
-                <div class="step-card">
-                    <div class="step-card__title">2. Daftarkan Perangkat</div>
-                    <div class="step-card__text">Tambahkan perangkat baru dan terima API key langsung. Kirim JSON telemetri dari ESP32, Arduino, Python, atau cURL ke endpoint data.</div>
-                </div>
+                <div class="dl-scenario-split" data-reveal>
+                    <div class="dl-scenario-list" role="tablist" aria-label="Pilih contoh penerapan IoT">
+                        <button type="button" class="dl-scenario-item dl-scenario-item--active" role="tab" aria-selected="true" data-scenario="greenhouse">
+                            <span class="dl-scenario-item__num">01</span>
+                            <div class="dl-scenario-item__body">
+                                <span class="dl-scenario-item__title">Smart Farming &amp; Greenhouse</span>
+                                <span class="dl-scenario-item__desc">Pantau suhu udara, kelembapan, dan kondisi media tanam secara berkala.</span>
+                            </div>
+                        </button>
 
-                <div class="step-card">
-                    <div class="step-card__title">3. Visualisasi dan Otomasi</div>
-                    <div class="step-card__text">Susun Line Chart, Value Card, dan Gauge Meter di halaman Visualisasi serta aktifkan logika IF/SET/ALERT di halaman Otomasi.</div>
+                        <button type="button" class="dl-scenario-item" role="tab" aria-selected="false" data-scenario="chiller">
+                            <span class="dl-scenario-item__num">02</span>
+                            <div class="dl-scenario-item__body">
+                                <span class="dl-scenario-item__title">Pemantauan Mesin &amp; Chiller</span>
+                                <span class="dl-scenario-item__desc">Awasi suhu kompresor, tekanan pipa, dan rekam anomali saat melewati batas kerja.</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="dl-scenario-item" role="tab" aria-selected="false" data-scenario="energy">
+                            <span class="dl-scenario-item__num">03</span>
+                            <div class="dl-scenario-item__body">
+                                <span class="dl-scenario-item__title">Monitoring Energi &amp; Panel Listrik</span>
+                                <span class="dl-scenario-item__desc">Visualisasikan tegangan, arus listrik, dan beban daya dengan Gauge Meter.</span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="dl-scenario-item" role="tab" aria-selected="false" data-scenario="server">
+                            <span class="dl-scenario-item__num">04</span>
+                            <div class="dl-scenario-item__body">
+                                <span class="dl-scenario-item__title">Lingkungan &amp; Ruang Server</span>
+                                <span class="dl-scenario-item__desc">Pantau suhu rak, kadar CO2, dan kelembapan ruangan dengan notifikasi peringatan dini.</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="dl-scenario-inspector">
+                        <div class="dl-terminal__head">
+                            <span class="dl-inspector-title" id="scenarioInspectorTitle">Contoh Konfigurasi: Greenhouse Node</span>
+                            <span class="dl-mono-accent" id="scenarioWidgetTag">Line Chart + Alert</span>
+                        </div>
+                        <pre class="dl-terminal__pre"><code id="scenarioPayloadView">{
+  "device": "greenhouse-node-01",
+  "telemetry": {
+    "temperature": 26.4,
+    "humidity": 68.2,
+    "soil_moisture": 54.0
+  },
+  "automation": "IF soil_moisture &lt; 35 THEN ALERT('Kelembapan tanah rendah')"
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dl-cta-section">
+            <div class="dl-container">
+                <div class="dl-cta-box" data-reveal>
+                    <div>
+                        <span class="dl-section-head__tag">Mulai Sekarang</span>
+                        <h2 class="dl-cta-box__title">Siap membangun dashboard IoT Anda di Fragma?</h2>
+                        <p class="dl-cta-box__desc">Buat akun gratis, siapkan ruang kerja project pertama, dan mulai hubungkan perangkat Anda.</p>
+                    </div>
+                    <div class="dl-cta-box__actions">
+                        <a href="/register" class="btn btn--primary btn--lg">Daftar Akun</a>
+                        <a href="/login" class="btn btn--ghost btn--lg">Masuk</a>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div>Fragma IoT Dashboard &bull; Ringan dan bebas framework &bull; <a href="/erd">Skema Database</a></div>
+    <footer class="footer footer--landing">
+        <div class="dl-container footer-grid">
+            <div class="footer-grid__brand">
+                <a href="/" class="navbar__brand footer__logo">
+                    <img src="/img/logo.svg" alt="Fragma Logo" class="brand-logo" width="24" height="24">
+                    <span>FRAGMA</span>
+                </a>
+                <p class="footer-grid__desc">Platform monitoring dan otomasi IoT untuk manajemen perangkat, pengumpulan data REST API, dan visualisasi real-time.</p>
+            </div>
+
+            <div class="footer-grid__col">
+                <div class="footer-grid__heading">PLATFORM</div>
+                <a href="#integrasi">Pengumpulan Data API</a>
+                <a href="#fitur">Dashboard Visual</a>
+                <a href="#fitur">Rule Engine Otomasi</a>
+                <a href="#use-cases">Use Cases</a>
+            </div>
+
+            <div class="footer-grid__col">
+                <div class="footer-grid__heading">AKSES</div>
+                <a href="/login">Masuk</a>
+                <a href="/register">Daftar Akun</a>
+                <a href="/projects">Ruang Kerja Project</a>
+            </div>
+        </div>
+        <div class="dl-container footer__bottom">
+            <span>&copy; 2026 Fragma IoT Platform</span>
+            <span>Manajemen Perangkat &bull; Telemetri &bull; Otomasi</span>
+        </div>
     </footer>
-    <script src="/js/api.js?v=20261125b"></script>
-    <script src="/js/auth.js?v=20261125b"></script>
+
+    <script src="/js/api.js?v=20261201k"></script>
+    <script src="/js/auth.js?v=20261201k"></script>
+    <script>
+        const CODE_SNIPPETS = {
+            curl: `curl -X POST https://fragma.my.id/api/data.php?entity_id=1 \\
+  -H "Content-Type: application/json" \\
+  -H "X-API-Key: frag_a1b2c3d4e5f6..." \\
+  -d '{
+    "temperature": 24.8,
+    "humidity": 61.4
+  }'`,
+            esp32: `HTTPClient http;
+http.begin("https://fragma.my.id/api/data.php?entity_id=1");
+http.addHeader("Content-Type", "application/json");
+http.addHeader("X-API-Key", "frag_a1b2c3d4e5f6...");
+
+String payload = "{\\"temperature\\":24.8,\\"humidity\\":61.4}";
+int httpCode = http.POST(payload);
+http.end();`,
+            python: `import requests
+
+url = "https://fragma.my.id/api/data.php?entity_id=1"
+headers = {"X-API-Key": "frag_a1b2c3d4e5f6..."}
+payload = {"temperature": 24.8, "humidity": 61.4}
+
+res = requests.post(url, json=payload, headers=headers, timeout=10)
+print(res.status_code, res.json())`
+        };
+
+        const SCENARIO_DATA = {
+            greenhouse: {
+                title: 'Contoh Konfigurasi: Greenhouse Node',
+                widget: 'Line Chart + Alert',
+                payload: `{
+  "device": "greenhouse-node-01",
+  "telemetry": {
+    "temperature": 26.4,
+    "humidity": 68.2,
+    "soil_moisture": 54.0
+  },
+  "automation": "IF soil_moisture < 35 THEN ALERT('Kelembapan tanah rendah')"
+}`
+            },
+            chiller: {
+                title: 'Contoh Konfigurasi: Chiller Unit 04',
+                widget: 'Value Card + Storage',
+                payload: `{
+  "device": "chiller-compressor-04",
+  "telemetry": {
+    "coolant_temp": 24.8,
+    "pressure_bar": 4.15,
+    "flow_lpm": 18.2
+  },
+  "automation": "IF coolant_temp > 30 THEN ALERT + Simpan Snapshot"
+}`
+            },
+            energy: {
+                title: 'Contoh Konfigurasi: Panel Daya A1',
+                widget: 'Gauge Meter + Chart',
+                payload: `{
+  "device": "main-panel-a1",
+  "telemetry": {
+    "voltage_v": 221.4,
+    "current_a": 14.6,
+    "power_kw": 3.23
+  },
+  "automation": "IF current_a > 20 THEN ALERT('Beban panel tinggi')"
+}`
+            },
+            server: {
+                title: 'Contoh Konfigurasi: Sensor Ruang Server',
+                widget: 'Value Card + Notifikasi',
+                payload: `{
+  "device": "server-rack-b2",
+  "telemetry": {
+    "rack_temp": 21.5,
+    "co2_ppm": 480,
+    "humidity": 47.0
+  },
+  "automation": "IF rack_temp > 27 THEN ALERT('Suhu rak melewati batas')"
+}`
+            }
+        };
+
+        /** Bind code language tabs and clipboard copy behavior in the API showcase. */
+        function initCodeTabs() {
+            const codeDisplay = document.getElementById('landingCodeDisplay');
+            const copyBtn = document.getElementById('copySnippetBtn');
+
+            document.querySelectorAll('[data-code-tab]').forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const lang = tab.dataset.codeTab;
+                    if (!CODE_SNIPPETS[lang] || !codeDisplay) return;
+                    document.querySelectorAll('[data-code-tab]').forEach((btn) => {
+                        const active = btn.dataset.codeTab === lang;
+                        btn.classList.toggle('code-tab--active', active);
+                        btn.setAttribute('aria-selected', String(active));
+                    });
+                    codeDisplay.textContent = CODE_SNIPPETS[lang];
+                });
+            });
+
+            if (copyBtn && codeDisplay && navigator.clipboard) {
+                copyBtn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(codeDisplay.textContent.trim());
+                        copyBtn.textContent = 'Tersalin';
+                        setTimeout(() => {
+                            copyBtn.textContent = 'Salin';
+                        }, 1800);
+                    } catch (err) {
+                        copyBtn.textContent = 'Gagal';
+                    }
+                });
+            }
+        }
+
+        /** Bind scenario selector tabs to update the JSON configuration preview panel. */
+        function initScenarioInspector() {
+            const titleEl = document.getElementById('scenarioInspectorTitle');
+            const widgetEl = document.getElementById('scenarioWidgetTag');
+            const payloadEl = document.getElementById('scenarioPayloadView');
+
+            document.querySelectorAll('[data-scenario]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.scenario;
+                    const data = SCENARIO_DATA[key];
+                    if (!data) return;
+
+                    document.querySelectorAll('[data-scenario]').forEach((item) => {
+                        const active = item.dataset.scenario === key;
+                        item.classList.toggle('dl-scenario-item--active', active);
+                        item.setAttribute('aria-selected', String(active));
+                    });
+
+                    if (titleEl) titleEl.textContent = data.title;
+                    if (widgetEl) widgetEl.textContent = data.widget;
+                    if (payloadEl) payloadEl.textContent = data.payload;
+                });
+            });
+        }
+
+        /** Trigger staggered 540ms entry animations on sections as they enter the viewport. */
+        function initRevealObserver() {
+            const targets = document.querySelectorAll('[data-reveal]');
+            if (!targets.length) return;
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+                targets.forEach((el) => el.classList.add('is-revealed'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            targets.forEach((el, index) => {
+                el.style.transitionDelay = `${Math.min(index * 80, 240)}ms`;
+                observer.observe(el);
+            });
+        }
+
+        /** Render an interactive 3D-projected node-and-edge telemetry mesh inside the hero canvas. */
+        function initNeuralMesh() {
+            const canvas = document.getElementById('neuralTelemetryCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const nodes = [];
+            const nodeCount = 26;
+            const pointer = { x: 0, y: 0, active: false };
+            let width = 0;
+            let height = 0;
+            let angleY = 0;
+
+            for (let i = 0; i < nodeCount; i += 1) {
+                const layer = i % 3;
+                nodes.push({
+                    x: (layer - 1) * 115 + (Math.random() - 0.5) * 70,
+                    y: (Math.random() - 0.5) * 170,
+                    z: (Math.random() - 0.5) * 150,
+                    isBlue: i % 4 === 0,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = rect.width;
+                height = rect.height;
+                canvas.width = Math.max(1, Math.floor(width * dpr));
+                canvas.height = Math.max(1, Math.floor(height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function project(node, rotY, rotX) {
+                const cosY = Math.cos(rotY);
+                const sinY = Math.sin(rotY);
+                const cosX = Math.cos(rotX);
+                const sinX = Math.sin(rotX);
+
+                const x1 = node.x * cosY - node.z * sinY;
+                const z1 = node.z * cosY + node.x * sinY;
+                const y2 = node.y * cosX - z1 * sinX;
+                const z2 = z1 * cosX + node.y * sinX;
+
+                const perspective = 360 / (360 + z2 + 90);
+                return {
+                    sx: width / 2 + x1 * perspective,
+                    sy: height / 2 + y2 * perspective,
+                    scale: perspective,
+                    depth: z2
+                };
+            }
+
+            function draw(time) {
+                if (!width || !height) resize();
+                ctx.clearRect(0, 0, width, height);
+
+                const rotY = angleY + (pointer.active ? pointer.x * 0.35 : 0);
+                const rotX = pointer.active ? pointer.y * 0.25 : 0.14;
+                const projected = nodes.map((n) => ({
+                    raw: n,
+                    pos: project(n, rotY, rotX)
+                }));
+
+                for (let i = 0; i < projected.length; i += 1) {
+                    for (let j = i + 1; j < projected.length; j += 1) {
+                        const a = projected[i];
+                        const b = projected[j];
+                        const dx = a.pos.sx - b.pos.sx;
+                        const dy = a.pos.sy - b.pos.sy;
+                        const dist = Math.hypot(dx, dy);
+
+                        if (dist < 115) {
+                            const alpha = (1 - dist / 115) * 0.38;
+                            ctx.strokeStyle = (a.raw.isBlue || b.raw.isBlue)
+                                ? `rgba(0, 191, 255, ${alpha})`
+                                : `rgba(118, 185, 0, ${alpha})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(a.pos.sx, a.pos.sy);
+                            ctx.lineTo(b.pos.sx, b.pos.sy);
+                            ctx.stroke();
+
+                            if (!reducedMotion && (i + j) % 7 === 0) {
+                                const t = ((time * 0.0007 + a.raw.phase) % 1);
+                                const px = a.pos.sx + (b.pos.sx - a.pos.sx) * t;
+                                const py = a.pos.sy + (b.pos.sy - a.pos.sy) * t;
+                                ctx.fillStyle = a.raw.isBlue ? '#00BFFF' : '#6EFA5F';
+                                ctx.beginPath();
+                                ctx.arc(px, py, 2, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
+                        }
+                    }
+                }
+
+                projected.sort((a, b) => b.pos.depth - a.pos.depth);
+                projected.forEach((item) => {
+                    const radius = Math.max(2.2, 4.2 * item.pos.scale);
+                    const glowColor = item.raw.isBlue ? 'rgba(0, 191, 255, 0.25)' : 'rgba(118, 185, 0, 0.28)';
+                    const fillColor = item.raw.isBlue ? '#00BFFF' : '#76B900';
+
+                    ctx.fillStyle = glowColor;
+                    ctx.beginPath();
+                    ctx.arc(item.pos.sx, item.pos.sy, radius * 2.2, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = fillColor;
+                    ctx.beginPath();
+                    ctx.arc(item.pos.sx, item.pos.sy, radius, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                if (!reducedMotion) {
+                    angleY += 0.0028;
+                    requestAnimationFrame(draw);
+                }
+            }
+
+            canvas.addEventListener('pointermove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                pointer.x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+                pointer.y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+                pointer.active = true;
+            });
+
+            canvas.addEventListener('pointerleave', () => {
+                pointer.active = false;
+            });
+
+            window.addEventListener('resize', resize);
+            resize();
+            requestAnimationFrame(draw);
+        }
+
+        initCodeTabs();
+        initScenarioInspector();
+        initRevealObserver();
+        initNeuralMesh();
+    </script>
 </body>
+
 </html>

@@ -260,20 +260,20 @@ function setupAddVisualForm() {
                     name: 'Time Series Chart',
                     tag: 'grafik area',
                     variant: 'area',
-                    preview: '<svg width="120" height="60" viewBox="0 0 120 60" fill="none"><polyline points="5,50 20,30 40,40 60,15 80,25 100,5 115,20" stroke="#4ecdc4" stroke-width="2" fill="none"/><polyline points="5,55 20,42 40,48 60,30 80,38 100,22 115,35" stroke="#e74c6f" stroke-width="1.5" fill="none" opacity="0.5"/></svg>'
+                    preview: '<svg width="120" height="60" viewBox="0 0 120 60" fill="none"><polyline points="5,50 20,30 40,40 60,15 80,25 100,5 115,20" stroke="#76B900" stroke-width="2" fill="none"/><polyline points="5,55 20,42 40,48 60,30 80,38 100,22 115,35" stroke="#00BFFF" stroke-width="1.5" fill="none" opacity="0.65"/></svg>'
                 },
                 {
                     type: 'line-chart',
                     name: 'Line Chart',
                     tag: 'garis',
                     variant: 'line',
-                    preview: '<svg width="120" height="60" viewBox="0 0 120 60" fill="none"><polyline points="5,45 30,20 60,35 90,10 115,30" stroke="#2ecc71" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
+                    preview: '<svg width="120" height="60" viewBox="0 0 120 60" fill="none"><polyline points="5,45 30,20 60,35 90,10 115,30" stroke="#6EFA5F" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
                 },
                 {
                     type: 'gauge',
                     name: 'Gauge Meter',
                     tag: 'meter',
-                    preview: '<svg width="120" height="60" viewBox="0 0 120 60"><path d="M 25 50 A 35 35 0 0 1 95 50" stroke="rgba(30,30,46,0.8)" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M 25 50 A 35 35 0 0 1 65 18" stroke="#4ecdc4" stroke-width="10" stroke-linecap="round" fill="none"/></svg>'
+                    preview: '<svg width="120" height="60" viewBox="0 0 120 60"><path d="M 25 50 A 35 35 0 0 1 95 50" stroke="rgba(56,56,56,0.8)" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M 25 50 A 35 35 0 0 1 65 18" stroke="#76B900" stroke-width="10" stroke-linecap="round" fill="none"/></svg>'
                 }
             ]
         },
@@ -292,7 +292,7 @@ function setupAddVisualForm() {
                     name: 'Kartu Nilai',
                     tag: 'nilai',
                     variant: 'entity',
-                    preview: '<div style="text-align:center;display:flex;align-items:center;gap:10px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4ecdc4" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><div><div style="font-size:2rem;font-weight:700;color:#4ecdc4;line-height:1">296</div><div style="font-size:0.6rem;color:var(--text-muted)">Sensor</div></div></div>'
+                    preview: '<div style="text-align:center;display:flex;align-items:center;gap:10px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#76B900" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><div><div style="font-size:2rem;font-weight:700;color:#76B900;line-height:1">296</div><div style="font-size:0.6rem;color:var(--text-muted)">Sensor</div></div></div>'
                 }
             ]
         }
@@ -542,7 +542,7 @@ async function handleAddVisualSubmit(e) {
         const widgetConfig = {
             field,
             label: label || field,
-            color: color || '#4ecdc4',
+            color: color || '#76B900',
             layout: newLayout
         };
         if (selectedVariant) widgetConfig.variant = selectedVariant;

@@ -501,10 +501,6 @@ window.FragmaAuth = (function () {
         navLinks.innerHTML = '';
 
         if (user) {
-            const badge = document.createElement('span');
-            badge.className = `role-badge ${getRoleBadgeClass(user.role)} nav-auth-item`;
-            badge.textContent = `${user.username} (${getRoleLabel(user.role)})`;
-
             const projectsLink = document.createElement('a');
             projectsLink.href = '/projects';
             projectsLink.className = 'btn btn--primary btn--sm nav-auth-item';
@@ -516,7 +512,6 @@ window.FragmaAuth = (function () {
             logoutBtn.textContent = 'Keluar';
             logoutBtn.addEventListener('click', logoutUser);
 
-            navLinks.appendChild(badge);
             navLinks.appendChild(projectsLink);
             navLinks.appendChild(logoutBtn);
 

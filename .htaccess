@@ -2,10 +2,13 @@ Options -Indexes -MultiViews
 DirectorySlash Off
 
 <IfModule mod_headers.c>
-    <FilesMatch "\.(html|htm|js|css)$">
+    <FilesMatch "\.(html|htm)$">
         Header set Cache-Control "no-cache, no-store, must-revalidate"
         Header set Pragma "no-cache"
         Header set Expires 0
+    </FilesMatch>
+    <FilesMatch "\.(js|css)$">
+        Header set Cache-Control "public, max-age=3600"
     </FilesMatch>
 </IfModule>
 
@@ -18,7 +21,6 @@ DirectorySlash Off
 
     RewriteRule ^login/?$ login.html [L,QSA]
     RewriteRule ^register/?$ register.html [L,QSA]
-    RewriteRule ^erd/?$ erd.html [L,QSA]
 
     RewriteRule ^projects/?$ projects/index.html [L,QSA]
     RewriteRule ^projects/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/?$ /project/$1/dashboard [R=302,L]

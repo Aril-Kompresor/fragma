@@ -63,10 +63,11 @@
     padding: 5px 10px;
     border-radius: 6px;
     border: 1px solid var(--border-subtle);
-    background: #0d0d14;
+    background: #141414;
     color: var(--text-secondary);
     font-size: 0.78rem;
     font-weight: 500;
+    white-space: nowrap;
     cursor: pointer;
     min-height: 32px;
 }
@@ -77,7 +78,7 @@
 }
 
 .flow-tab--active {
-    background: rgba(78, 205, 196, 0.12);
+    background: rgba(118, 185, 0, 0.12);
     border-color: var(--accent);
     color: var(--text-primary);
 }
@@ -116,7 +117,7 @@
     color: var(--success);
     padding: 3px 8px;
     border-radius: 4px;
-    background: rgba(46, 204, 113, 0.1);
+    background: rgba(110, 250, 95, 0.1);
 }
 
 .flow-save-status--saving {
@@ -145,9 +146,11 @@
     flex: 1;
     min-height: 540px;
     overflow: hidden;
-    background-color: #0b0b12;
-    background-image: radial-gradient(rgba(139, 139, 167, 0.24) 1.2px, transparent 1.2px);
-    background-size: 22px 22px;
+    background-color: #161616;
+    background-image:
+        linear-gradient(to right, rgba(74, 74, 74, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(74, 74, 74, 0.14) 1px, transparent 1px);
+    background-size: 28px 28px;
     cursor: grab;
     touch-action: none;
     user-select: none;
@@ -176,7 +179,7 @@
 
 .n8n-edge-path {
     fill: none;
-    stroke: #686882;
+    stroke: #5A5A5A;
     stroke-width: 2.2;
     pointer-events: stroke;
     cursor: pointer;
@@ -258,7 +261,7 @@
     height: 84px;
     border-radius: 14px;
     background: var(--bg-surface);
-    border: 1.5px solid #2b2b3e;
+    border: 1.5px solid #383838;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -267,12 +270,12 @@
 }
 
 .n8n-card:hover .n8n-card__box {
-    border-color: #464666;
+    border-color: #4A4A4A;
 }
 
 .n8n-card--selected .n8n-card__box {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.22), 0 10px 24px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 3px rgba(118, 185, 0, 0.22), 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 
 .n8n-card__icon {
@@ -285,8 +288,8 @@
 }
 
 .n8n-card--input .n8n-card__icon {
-    color: #4ecdc4;
-    background: rgba(78, 205, 196, 0.14);
+    color: #76B900;
+    background: rgba(118, 185, 0, 0.14);
 }
 
 .n8n-card--require .n8n-card__icon {
@@ -300,8 +303,8 @@
 }
 
 .n8n-card--set .n8n-card__icon {
-    color: #5dade2;
-    background: rgba(52, 152, 219, 0.14);
+    color: #00BFFF;
+    background: rgba(0, 191, 255, 0.14);
 }
 
 .n8n-card--math .n8n-card__icon {
@@ -320,8 +323,8 @@
 }
 
 .n8n-card--save .n8n-card__icon {
-    color: #2ecc71;
-    background: rgba(46, 204, 113, 0.14);
+    color: #6EFA5F;
+    background: rgba(110, 250, 95, 0.14);
 }
 
 .n8n-card__title {
@@ -351,7 +354,7 @@
     height: 14px;
     border-radius: 50%;
     background: var(--bg-base);
-    border: 2px solid #8b8ba7;
+    border: 2px solid #989898;
     cursor: crosshair;
     z-index: 5;
     transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
@@ -371,14 +374,14 @@
 .n8n-port--out {
     right: -7px;
     top: 35px;
-    background: #8b8ba7;
+    background: #989898;
 }
 
 .n8n-port--true {
     right: -7px;
     top: 18px;
-    border-color: #2ecc71;
-    background: #2ecc71;
+    border-color: #6EFA5F;
+    background: #6EFA5F;
 }
 
 .n8n-port--false {
@@ -397,7 +400,7 @@
     line-height: 12px;
     padding: 1px 4px;
     border-radius: 4px;
-    background: rgba(10, 10, 15, 0.92);
+    background: rgba(20, 20, 20, 0.92);
     white-space: nowrap;
     z-index: 6;
     pointer-events: none;
@@ -405,7 +408,7 @@
 
 .n8n-port-label--true {
     top: 4px;
-    color: #2ecc71;
+    color: #6EFA5F;
 }
 
 .n8n-port-label--false {
@@ -456,13 +459,13 @@
     height: 44px;
     border-radius: 12px;
     background: var(--accent);
-    color: #0a0a0f;
+    color: #1A1A1A;
     border: none;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.35);
+    box-shadow: 0 6px 20px rgba(118, 185, 0, 0.35);
     z-index: 20;
     transition: transform 0.15s ease, opacity 0.15s ease;
 }
@@ -564,7 +567,7 @@
     left: 176px;
     right: 18px;
     max-width: fit-content;
-    background: rgba(18, 18, 26, 0.88);
+    background: rgba(26, 26, 26, 0.88);
     border: 1px solid var(--border-subtle);
     border-radius: 8px;
     padding: 8px 12px;
@@ -663,7 +666,7 @@
     max-height: 190px;
     overflow-y: auto;
     padding: 8px;
-    background: #0d0d14;
+    background: #141414;
     border: 1px solid var(--border-subtle);
     border-radius: 6px;
 }
@@ -696,7 +699,7 @@
 }
 
 .flow-input {
-    background: #0d0d14;
+    background: #141414;
     border: 1px solid var(--border-subtle);
     border-radius: 6px;
     color: var(--text-primary);
@@ -710,7 +713,7 @@
 .flow-input:focus,
 .flow-input:focus-visible {
     border-color: var(--accent);
-    outline: 2px solid rgba(78, 205, 196, 0.2);
+    outline: 2px solid rgba(118, 185, 0, 0.2);
     outline-offset: 0;
 }
 
